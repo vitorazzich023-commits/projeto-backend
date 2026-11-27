@@ -1,22 +1,3 @@
-/*
- * css/style.css
- * -----------------------------------------------------------------------------
- * Estilo do site. A base JÁ FUNCIONA (tema claro/escuro, formulário, cartões,
- * cores de prioridade). Seu trabalho aqui é só personalizar.
- *
- * COMO O TEMA FUNCIONA:
- *   O PHP coloca <body class="tema-claro"> ou <body class="tema-escuro">
- *   (lendo o cookie). Cada classe define as MESMAS variáveis com cores diferentes,
- *   e o resto do CSS só usa as variáveis: var(--fundo), var(--texto)...
- *
- * O QUE VOCÊ FAZ AQUI (opcional, por ordem de importância):
- *   1. Ajustar cores das variáveis dos dois temas.
- *   2. Estilizar o que falta: .tarefa, .prioridade-*, .concluida (já têm base).
- *   3. Deixar responsivo (já há um @media no fim; teste no celular).
- * -----------------------------------------------------------------------------
- */
-
-/* ----- 1. VARIÁVEIS DOS TEMAS ----- */
 .tema-claro {
     --fundo: #f4f6fb;
     --cartao: #ffffff;
@@ -45,7 +26,6 @@
     --ok-texto: #86efac;
 }
 
-/* ----- 2. BASE ----- */
 * { box-sizing: border-box; }
 
 body {
@@ -58,31 +38,9 @@ body {
 
 a { color: var(--destaque); }
 
-/* ----- 3. TOPO E MENU ----- */
-.topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 14px 24px;
-    background: var(--cartao);
-    border-bottom: 1px solid var(--borda);
-}
-.logo { font-weight: 700; font-size: 1.15rem; text-decoration: none; }
-.menu { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-.saudacao { color: var(--texto-suave); }
-.btn-tema {
-    padding: 6px 12px;
-    border: 1px solid var(--borda);
-    border-radius: 999px;
-    text-decoration: none;
-    color: var(--texto);
-}
+.oculto { display: none !important; }
 
-/* ----- 4. CONTEÚDO ----- */
 .conteudo { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
-.rodape { text-align: center; color: var(--texto-suave); padding: 24px; font-size: .85rem; }
 
 .cartao {
     background: var(--cartao);
@@ -92,7 +50,8 @@ a { color: var(--destaque); }
 }
 .cartao-estreito { max-width: 460px; margin: 24px auto; }
 
-/* ----- 5. FORMULÁRIOS E BOTÕES ----- */
+.saudacao { color: var(--texto-suave); margin-top: 0; }
+
 .formulario { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; }
 .formulario label { font-weight: 600; margin-top: 8px; }
 
@@ -114,6 +73,7 @@ input, select {
     color: var(--destaque-texto);
     font: inherit;
     font-weight: 600;
+    text-align: center;
     text-decoration: none;
     cursor: pointer;
     margin-top: 12px;
@@ -122,13 +82,39 @@ input, select {
 .btn-secundario { background: transparent; color: var(--texto); border: 1px solid var(--borda); }
 .btn-concluir { margin-top: 0; }
 
-/* ----- 6. ALERTAS (erros e mensagens) ----- */
+.contador { color: var(--texto-suave); }
+.contador-excedido { color: var(--erro-texto); font-weight: 700; }
+
 .alerta { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; }
 .alerta ul { margin: 0; padding-left: 18px; }
 .alerta-erro    { background: var(--erro-fundo); color: var(--erro-texto); }
 .alerta-sucesso { background: var(--ok-fundo);   color: var(--ok-texto); }
 
-/* ----- 7. PAINEL E TAREFAS ----- */
+/* ----- as classes abaixo são do topo, rodapé e painel (ainda não feitos) ----- */
+.topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 24px;
+    background: var(--cartao);
+    border-bottom: 1px solid var(--borda);
+}
+.logo { font-weight: 700; font-size: 1.15rem; text-decoration: none; }
+.menu { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.btn-tema {
+    padding: 6px 12px;
+    border: 1px solid var(--borda);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--texto);
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+.rodape { text-align: center; color: var(--texto-suave); padding: 24px; font-size: .85rem; }
+
 .barra-acoes {
     display: flex;
     justify-content: space-between;
@@ -138,9 +124,10 @@ input, select {
     margin-bottom: 16px;
 }
 .filtro { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.filtro .btn { margin-top: 0; }
+.barra-acoes .btn { margin-top: 0; }
 
 .lista-tarefas { display: flex; flex-direction: column; gap: 12px; }
+.vazio { color: var(--texto-suave); text-align: center; padding: 24px; }
 
 .tarefa {
     display: flex;
@@ -149,23 +136,20 @@ input, select {
     gap: 16px;
     background: var(--cartao);
     border: 1px solid var(--borda);
-    border-left: 6px solid var(--borda);   /* a cor da borda muda com a prioridade */
+    border-left: 6px solid var(--borda);
     border-radius: 10px;
     padding: 14px 18px;
 }
 .tarefa h2 { margin: 0 0 4px; font-size: 1.05rem; }
 .tarefa p  { margin: 0; color: var(--texto-suave); font-size: .9rem; }
 
-/* TODO (CSS): ajuste as cores se quiser */
 .prioridade-alta  { border-left-color: #e03131; }
 .prioridade-media { border-left-color: #f59f00; }
 .prioridade-baixa { border-left-color: #2f9e44; }
 
-/* Tarefa concluída: texto riscado e esmaecido */
 .concluida { opacity: .6; }
 .concluida h2 { text-decoration: line-through; }
 
-/* ----- 8. RESPONSIVO ----- */
 @media (max-width: 600px) {
     .tarefa { flex-direction: column; align-items: flex-start; }
     .topo { padding: 12px 16px; }
